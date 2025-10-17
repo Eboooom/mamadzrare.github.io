@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper Letter 💌</title>
+<style>
+body {
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  background: linear-gradient(120deg,#ffe3e3,#fff7f0);
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  perspective:1000px;
+}
+
+/* Floating hearts */
+.falling-heart {
+  position:absolute;
+  top:-50px;
+  font-size:20px;
+  color:#ff2a5a;
+  animation: fall linear infinite;
+}
+@keyframes fall{
+  0%{transform:translateY(0) rotate(0deg); opacity:1;}
+  100%{transform:translateY(110vh) rotate(360deg); opacity:0;}
+}
+
+/* Paper sheet */
+.paper {
+  width:300px;
+  height:400px;
+  background:#fff;
+  border-radius:10px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform-style:preserve-3d;
+  transform:translate(-50%,-50%) rotateX(-90deg);
+  transition:transform 1s, opacity 0.5s;
+  padding:20px;
+  text-align:center;
+}
+
+/* Open paper */
+.paper.open{
+  transform:translate(-50%,-50%) rotateX(0deg);
+}
+
+/* Hidden second paper initially */
+#secondPaper{opacity:0; transform:translate(-50%,-50%) rotateY(90deg);}
+
+/* Heart shake */
+.heart{
+  font-size:50px;
+  color:#ff2a5a;
+  animation: shake 1s infinite;
+  margin-bottom:15px;
+}
+@keyframes shake{
+  0%{transform:rotate(0deg);}
+  25%{transform:rotate(-10deg);}
+  50%{transform:rotate(10deg);}
+  75%{transform:rotate(-10deg);}
+  100%{transform:rotate(0deg);}
+}
+
+/* Buttons */
+.button{
+  background:#ff2a5a;
+  color:white;
+  padding:12px 20px;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  cursor:pointer;
+  margin:5px;
+}
+.button:hover{background:#ff1a45;}
+</style>
+</head>
+<body>
+
+<!-- Floating hearts -->
+<script>
+for(let i=0;i<20;i++){
+  let heart=document.createElement('div');
+  heart.className='falling-heart';
+  heart.style.left=Math.random()*100+'vw';
+  heart.style.animationDuration=(3+Math.random()*3)+'s';
+  heart.style.fontSize=(15+Math.random()*25)+'px';
+  heart.innerText='💔';
+  document.body.appendChild(heart);
+}
+</script>
+
+<!-- First Paper Letter -->
+<div class="paper" id="firstPaper">
+  <h2>namaee / bekawa 💌</h2>
+  <div class="heart">💔</div>
+  <p>lem bbura shetoka 💔</p>
+  <p>dawae leburdn dakam dazanm zor sharmazartm wa hech chawrwakm nea barambart awro shtanake zor ghalatm barambart krd ba sharmazare dawae leburdn dakam hamw awe dazanmu datanm brem barambart awaea ka zor sharmazarm dilan awane krdetm bas labar twbwa ka krdetm chunka namwestea drt bshkenm zor zor zor ba xrape bajakaem daea ka rasteakm petgotbe loe nacharbwema let bsharmawa har awabwa namwestea drt naxoshkam drxoshetw hamu shtaka lomn</p>
+  <button class="button" onclick="openSecondPaper()">datawe get la danga naxoshakambe ?</button>
+</div>
+
+<!-- Second Paper Letter -->
+<div class="paper" id="secondPaper">
+  <h2>namaee / Voice Letter 💔</h2>
+  <div class="heart">💔</div>
+  <p>Tap play to hear my voice:</p>
+  <audio controls autoplay>
+    <source src="voice.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+  <button class="button" onclick="backToFirst()">🔙 Back</button>
+</div>
+
+<script>
+// Open first paper on load
+window.onload=function(){document.getElementById('firstPaper').classList.add('open');}
+
+// Open second paper
+function openSecondPaper(){
+  const first=document.getElementById('firstPaper');
+  const second=document.getElementById('secondPaper');
+  first.classList.remove('open');
+  setTimeout(()=>{
+    first.style.opacity='0';
+    second.style.display='block';
+    setTimeout(()=>{second.classList.add('open'); second.style.opacity='1';},50);
+  },500);
+}
+
+// Back to first paper
+function backToFirst(){
+  const first=document.getElementById('firstPaper');
+  const second=document.getElementById('secondPaper');
+  second.classList.remove('open');
+  setTimeout(()=>{
+    second.style.display='none';
+    first.style.opacity='1';
+    first.classList.add('open');
+  },500);
+}
+</script>
+
+</body>
+</html>
